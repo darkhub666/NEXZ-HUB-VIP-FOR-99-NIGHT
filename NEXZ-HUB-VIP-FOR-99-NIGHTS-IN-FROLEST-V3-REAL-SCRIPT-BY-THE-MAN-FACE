@@ -1,0 +1,100 @@
+-- NEXZ HUB VIP | 99 NIGHTS
+-- Credits: NEXZ HUB
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "NEXZ_HUB_VIP"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(290, 390)
+main.Position = UDim2.new(0.5, -145, 0.5, -195)
+main.BackgroundColor3 = Color3.fromRGB(13, 10, 19)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+
+local corner = Instance.new("UICorner", main)
+corner.CornerRadius = UDim.new(0, 14)
+
+local outline = Instance.new("UIStroke", main)
+outline.Color = Color3.fromRGB(145, 65, 220)
+outline.Thickness = 2
+
+local function label(text, size, position, color)
+    local obj = Instance.new("TextLabel")
+    obj.Size = UDim2.new(1, 0, 0, size)
+    obj.Position = UDim2.new(0, 0, 0, position)
+    obj.BackgroundTransparency = 1
+    obj.Text = text
+    obj.TextColor3 = color
+    obj.Font = Enum.Font.GothamBold
+    obj.TextSize = 15
+    obj.Parent = main
+    return obj
+end
+
+label("NEXZ HUB VIP", 35, 10, Color3.fromRGB(190, 115, 255)).TextSize = 23
+label("99 NIGHTS IN THE FOREST", 25, 43, Color3.new(1,1,1)).TextSize = 11
+
+local function button(text, y, callback)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1, -30, 0, 40)
+    b.Position = UDim2.new(0, 15, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(48, 25, 68)
+    b.Text = text
+    b.TextColor3 = Color3.new(1,1,1)
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 13
+    b.Parent = main
+
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+
+    b.MouseButton1Click:Connect(callback)
+end
+
+button("SURVIVAL INFO", 85, function()
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        print("Vida:", humanoid.Health, "/", humanoid.MaxHealth)
+    end
+end)
+
+button("PLAYER INFO", 135, function()
+    print("Jogador:", player.Name)
+    print("UserId:", player.UserId)
+end)
+
+button("NIGHT COUNTER", 185, function()
+    print("Contador de noites: disponível quando integrado ao jogo")
+end)
+
+button("MINIMIZE", 235, function()
+    main.Visible = false
+
+    local reopen = Instance.new("TextButton")
+    reopen.Size = UDim2.fromOffset(110, 42)
+    reopen.Position = UDim2.new(0, 15, 0.5, 0)
+    reopen.BackgroundColor3 = Color3.fromRGB(55, 25, 80)
+    reopen.Text = "NEXZ HUB"
+    reopen.TextColor3 = Color3.new(1,1,1)
+    reopen.Parent = gui
+
+    Instance.new("UICorner", reopen)
+
+    reopen.MouseButton1Click:Connect(function()
+        main.Visible = true
+        reopen:Destroy()
+    end)
+end)
+
+button("CLOSE HUB", 285, function()
+    gui:Destroy()
+end)
+
+label("CREDITS: NEXZ HUB", 30, 345, Color3.fromRGB(185, 120, 255)).TextSize = 12
